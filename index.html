@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeaverBudget</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">
+      <img class="beaver" src="logo.png" alt="BeaverBudget">
+    </span>
+    <span class="brand-text">
+      <span class="wordmark"><b>Beaver</b><i>Budget</i></span>
+    </span>
+  </div>
+
+  <nav class="hotbar" id="hotbar">
+    <button data-page="home" class="active">
+      <svg viewBox="0 0 24 24"><path d="M3 11.2 12 3.5l9 7.7"/><path d="M5.5 9.6V20h13V9.6"/></svg><span>Home</span>
+    </button>
+    <button data-page="track">
+      <svg viewBox="0 0 24 24"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M21.5 19h-19"/></svg><span>Track</span>
+    </button>
+    <button data-page="carbon">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 7.4 4.7"/></svg><span>Carbon Ring</span>
+    </button>
+    <button data-page="upcoming">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8.5 3.5v3M15.5 3.5v3"/></svg><span>Upcoming</span>
+    </button>
+    <button data-page="plan">
+      <svg viewBox="0 0 24 24"><path d="m12 3.5 2.5 5.4 5.9.8-4.3 4.1 1.1 5.8-5.2-2.8-5.2 2.8 1.1-5.8L3.6 9.7l5.9-.8Z"/></svg><span>Plan</span>
+    </button>
+  </nav>
+
+</header>
+
+<main id="app">
+
+  <!-- ══════════════════ HOME ══════════════════ -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" id="greeting">Good day</p>
+        <h1>Every dollar has a<br><span>carbon shadow.</span></h1>
+        <p class="lede">BeaverBudget reads your bank statements, keeps your budgets honest, and turns the
+          footprint of each transaction into one ring you can actually close.</p>
+        <div class="hero-actions">
+          <button class="btn primary" data-page="track">Open my budgets</button>
+          <button class="btn ghost" data-page="carbon">See my ring</button>
+        </div>
+      </div>
+      <div class="hero-ring">
+        <div class="mini-ring" id="homeRing"></div>
+        <div class="hero-ring-caption">
+          <strong id="homeRingPct">0%</strong>
+          <span>of this month's carbon goal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-stats" id="homeStats"></div>
+
+    <section class="block">
+      <div class="block-head">
+        <div>
+          <h3>Linked cards &amp; accounts</h3>
+          <p class="block-sub" id="acctSummary">—</p>
+        </div>
+        <button class="btn small" id="addAcctBtn">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M12 5v14M5 12h14"/></svg>
+          Add a card or bank
+        </button>
+      </div>
+      <div class="acct-grid" id="acctGrid"></div>
+    </section>
+
+    <div class="home-grid">
+      <article class="card">
+        <div class="card-head"><h3>This month at a glance</h3><span class="pill soft" id="homeMonthLabel"></span></div>
+        <div class="spark" id="homeSpark"></div>
+        <div class="legend">
+          <span><i class="dot green"></i>Received</span>
+          <span><i class="dot red"></i>Spent</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Heaviest footprints</h3><span class="pill soft">Top 4</span></div>
+        <div class="txn-list flat" id="homeHeavy"></div>
+      </article>
+
+      <article class="card nudge">
+        <div class="nudge-icon">🌱</div>
+        <h3>Your nudge this week</h3>
+        <p id="homeNudge">—</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════════════ TRACK ══════════════════ -->
+  <section class="page" id="page-track">
+    <div class="page-head">
+      <div>
+        <h2>Track</h2>
+        <p class="sub">Budgets, statements and every payment in and out of your account.</p>
+      </div>
+      <div class="head-right">
+        <div class="export">
+          <button data-export="csv:track"><svg viewBox="0 0 24 24"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M4.5 17v2.5h15V17"/></svg>CSV</button>
+          <button data-export="pdf:track"><svg viewBox="0 0 24 24"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M4.5 17v2.5h15V17"/></svg>PDF</button>
+        </div>
+        <div class="seg" data-seg="period">
+          <button data-period="week">Week</button>
+          <button data-period="month" class="active">Month</button>
+          <button data-period="year">Year</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout" id="trackLayout">
+      <aside class="card col-left" id="trackAside">
+        <button class="rail" data-toggle="track" title="Show transactions">
+          <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+          <span class="rail-text">Transactions <b id="trackRailCount">0</b></span>
+        </button>
+        <div class="col-inner">
+          <div class="card-head">
+            <h3>Recent transactions</h3>
+            <div class="head-tools">
+              <span class="pill soft" id="trackTxnCount">0</span>
+              <button class="icon-btn" data-toggle="track" title="Hide transactions" aria-label="Hide transactions">
+                <svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="filter-row" id="trackFilters">
+            <button class="chip active" data-flow="all">All</button>
+            <button class="chip" data-flow="in">Money in</button>
+            <button class="chip" data-flow="out">Money out</button>
+          </div>
+          <div class="txn-list scroll" id="trackTxns"></div>
+        </div>
+      </aside>
+
+      <div class="col-right">
+        <div class="grid-head">
+          <h3>Budget categories</h3>
+          <div class="grid-tools">
+            <span class="hint" id="editHint">Drag any category to reorder</span>
+            <button class="btn small" id="editBtn">
+              <svg viewBox="0 0 24 24" class="ico"><path d="m14.6 5.4 4 4M4 20l4.6-.9 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"/></svg>
+              Edit
+            </button>
+          </div>
+        </div>
+        <div class="pace banner" id="trackPace"></div>
+        <div class="bgrid" id="budgetGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ CARBON RING ══════════════════ -->
+  <section class="page" id="page-carbon">
+    <div class="page-head">
+      <div>
+        <h2>Carbon Ring</h2>
+        <p class="sub">Close the ring by staying under your goal. It greens out low, glows red as it fills.</p>
+      </div>
+      <div class="head-right">
+        <div class="export">
+          <button data-export="csv:carbon"><svg viewBox="0 0 24 24"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M4.5 17v2.5h15V17"/></svg>CSV</button>
+          <button data-export="pdf:carbon"><svg viewBox="0 0 24 24"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M4.5 17v2.5h15V17"/></svg>PDF</button>
+        </div>
+        <div class="seg" data-seg="period">
+          <button data-period="week">Week</button>
+          <button data-period="month" class="active">Month</button>
+          <button data-period="year">Year</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout" id="carbonLayout">
+      <aside class="card col-left" id="carbonAside">
+        <button class="rail" data-toggle="carbon" title="Show transactions">
+          <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+          <span class="rail-text">Carbon-heavy <b id="carbonRailCount">0</b></span>
+        </button>
+        <div class="col-inner">
+          <div class="card-head">
+            <h3>Carbon-heavy transactions</h3>
+            <div class="head-tools">
+              <span class="pill soft" id="carbonTxnCount">0</span>
+              <button class="icon-btn" data-toggle="carbon" title="Hide transactions" aria-label="Hide transactions">
+                <svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="micro">Sorted by footprint, worst first.</p>
+          <div class="txn-list scroll" id="carbonTxns"></div>
+        </div>
+      </aside>
+
+      <div class="col-right">
+        <div class="pace banner" id="carbonPace"></div>
+        <div class="card ring-card">
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 260 260" id="ringSvg">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%"  stop-color="#22c55e" id="gradA"/>
+                  <stop offset="100%" stop-color="#22c55e" id="gradB"/>
+                </linearGradient>
+                <filter id="ringGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="7" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <circle class="ring-track" cx="130" cy="130" r="102"/>
+              <circle class="ring-arc"   cx="130" cy="130" r="102" id="ringArc" filter="url(#ringGlow)"/>
+              <circle class="ring-over"  cx="130" cy="130" r="102" id="ringOver"/>
+            </svg>
+            <div class="ring-center">
+              <div class="ring-pct" id="ringPct">0%</div>
+              <div class="ring-used" id="ringUsed">0 kg</div>
+              <div class="ring-goal" id="ringGoal">of 0 kg CO₂e</div>
+            </div>
+          </div>
+
+          <div class="ring-foot">
+            <div class="goal-edit">
+              <label for="goalInput">Goal for <span id="goalPeriodLabel">this month</span></label>
+              <div class="num-field" id="goalField">
+                <button class="num-btn" data-step="-1" aria-label="Lower goal">−</button>
+                <div class="num-body">
+                  <input id="goalInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Carbon goal in kilograms">
+                  <span class="num-unit">kg CO₂e</span>
+                </div>
+                <button class="num-btn" data-step="1" aria-label="Raise goal">+</button>
+              </div>
+              <div class="num-presets" id="goalPresets"></div>
+            </div>
+            <div class="ring-stats" id="ringStats"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Where the carbon came from</h3><span class="pill soft" id="breakdownPeriod"></span></div>
+          <div class="breakdown" id="carbonBreakdown"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ UPCOMING ══════════════════ -->
+  <section class="page" id="page-upcoming">
+    <div class="page-head">
+      <div>
+        <h2>Upcoming</h2>
+        <p class="sub">Scheduled payments, bills and subscriptions for the next 60 days.</p>
+      </div>
+      <div class="head-right">
+        <div class="export">
+          <button data-export="csv:upcoming"><svg viewBox="0 0 24 24"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M4.5 17v2.5h15V17"/></svg>CSV</button>
+          <button data-export="pdf:upcoming"><svg viewBox="0 0 24 24"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M4.5 17v2.5h15V17"/></svg>PDF</button>
+        </div>
+        <div class="up-summary" id="upSummary"></div>
+      </div>
+    </div>
+    <div class="up-wrap" id="upcomingList"></div>
+  </section>
+
+  <!-- ══════════════════ PLAN ══════════════════ -->
+  <section class="page" id="page-plan">
+    <div class="page-head">
+      <div>
+        <h2>Plan</h2>
+        <p class="sub">Track further back, link more accounts, and offset what you can't cut.</p>
+      </div>
+      <div class="seg" id="billingSeg">
+        <button data-billing="monthly" class="active">Monthly</button>
+        <button data-billing="annually">Annually <span class="save">−36%</span></button>
+      </div>
+    </div>
+
+    <div class="plans" id="plansGrid"></div>
+
+    <p class="plan-note">Prices in USD. Annual plans are billed once a year and you can switch or
+      cancel at any time — this prototype just swaps the highlighted plan, nothing is charged.</p>
+  </section>
+
+</main>
+
+<!-- ══════════════════ add account dialog ══════════════════ -->
+<div class="backdrop" id="addAcctModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addAcctTitle">
+    <button class="modal-x" id="addAcctClose" aria-label="Close">✕</button>
+    <h3 id="addAcctTitle">Link a card or bank account</h3>
+    <p class="modal-sub">Pick an institution to connect. BeaverBudget reads statements only — it never
+      moves money, and this prototype uses sample data rather than real credentials.</p>
+
+    <div class="modal-seg" id="acctKindSeg">
+      <button data-kind="card" class="active">Credit / debit card</button>
+      <button data-kind="bank">Bank account</button>
+    </div>
+
+    <div class="inst-list" id="instList"></div>
+
+    <div class="modal-foot">
+      <span class="modal-note">🔒 Read-only connection</span>
+      <button class="btn ghost" id="addAcctCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
